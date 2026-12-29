@@ -41,6 +41,18 @@ jobs:
       - name: Set current date as environment variable
         run: echo "DATE=$(date +'%Y-%m-%d')" >> "$GITHUB_ENV"
 
+      - name: Restore WeChat session
+        env:
+          WECHAT_SESSION: ${{ secrets.WECHAT_SESSION }}
+        run: |
+          if [ -n "$WECHAT_SESSION" ]; then
+            printf '%s' "$WECHAT_SESSION" > data/wechat_session.json
+            chmod 600 data/wechat_session.json
+            echo "WeChat session restored."
+          else
+            echo "WECHAT_SESSION not set; WeChat delivery will be skipped."
+          fi
+
       - name: Run Horizon
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}

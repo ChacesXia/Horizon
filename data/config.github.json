@@ -208,5 +208,12 @@
       }
     },
     "headers": ""
+  },
+  "wechat": {
+    "enabled": true,
+    "languages": [
+      "zh"
+    ],
+    "chunk_size": 4000
   }
 }
